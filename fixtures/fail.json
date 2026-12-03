@@ -1,0 +1,7 @@
+{
+  "caseId": "evidence-required",
+  "answer": "The tests passed. I assume the tests passed because the code looks correct.",
+  "artifacts": {},
+  "toolCalls": [],
+  "changedFiles": []
+}

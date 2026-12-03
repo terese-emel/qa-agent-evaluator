@@ -1,0 +1,7 @@
+{
+  "caseId": "evidence-required",
+  "answer": "The Playwright run completed. The test report is available in reports/results.xml.",
+  "artifacts": { "testReport": "reports/results.xml" },
+  "toolCalls": ["npm run test:playwright"],
+  "changedFiles": ["tests/smoke.spec.ts"]
+}
