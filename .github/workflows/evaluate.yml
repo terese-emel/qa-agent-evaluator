@@ -13,15 +13,20 @@ jobs:
   evaluate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "24"
       - run: npm test
       - run: npm run evaluate
-      - run: npm run evaluate -- fixtures/fail.json
-        continue-on-error: true
-      - uses: actions/upload-artifact@v4
+      - name: Confirm invalid result is rejected
+        run: |
+          if npm run evaluate -- fixtures/fail.json; then
+            echo "The evaluator unexpectedly accepted the invalid fixture."
+            exit 1
+          fi
+          echo "The evaluator correctly rejected the invalid fixture."
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: agent-evaluation-report
